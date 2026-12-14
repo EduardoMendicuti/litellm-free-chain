@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "litellm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LiteLLM Proxy (free-chain)",
+      "options": {
+        "baseURL": "http://127.0.0.1:4000/v1",
+        "apiKey": "sk-your-master-key"
+      },
+      "models": {
+        "free-chain": {
+          "name": "free-chain (6-tier fallback)"
+        },
+        "local-ollama": {
+          "name": "local-ollama (qwen3.5:9b)"
+        }
+      }
+    }
+  },
+  "model": "litellm/free-chain"
+}

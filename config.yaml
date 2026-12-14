@@ -1,0 +1,51 @@
+model_list:
+  - model_name: free-chain
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+      order: 1
+
+  - model_name: free-chain
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      reasoning_effort: medium
+      order: 2
+
+  - model_name: free-chain
+    litellm_params:
+      model: openrouter/openrouter/free
+      api_key: os.environ/OPENROUTER_API_KEY
+      order: 3
+
+  - model_name: free-chain
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+      order: 4
+
+  - model_name: free-chain
+    litellm_params:
+      model: groq/llama-3.1-8b-instant
+      api_key: os.environ/GROQ_API_KEY
+      order: 5
+
+  - model_name: free-chain
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b
+      api_base: http://127.0.0.1:11434
+      order: 6
+
+  - model_name: local-ollama
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b
+      api_base: http://127.0.0.1:11434
+
+router_settings:
+  num_retries: 6
+  allowed_fails: 1
+  cooldown_time: 60
+  enable_pre_call_checks: true
+
+litellm_settings:
+  callbacks: ["usage_logger.proxy_handler_instance"]
